@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ブログ添削アドバイス｜書いたブログ、客観視点で見直しませんか</title>
+<style>
+  :root{
+    --beige:#F6EFE3;
+    --beige-2:#EFE5D1;
+    --green:#6E8B5F;
+    --green-dark:#4E6A43;
+    --text:#3A332A;
+    --muted:#7A6F61;
+    --white:#FFFDF8;
+    --shadow:0 8px 30px rgba(78,106,67,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+    background:var(--beige);
+    color:var(--text);
+    line-height:1.8;
+    font-size:16px;
+  }
+  .container{max-width:960px;margin:0 auto;padding:0 24px}
+  .section{padding:80px 0}
+  h2{font-size:28px;color:var(--green-dark);text-align:center;margin-bottom:40px;letter-spacing:.04em}
+  h2 small{display:block;font-size:13px;color:var(--green);font-weight:400;margin-bottom:8px;letter-spacing:.2em}
+
+  /* FV */
+  .hero{
+    background:linear-gradient(180deg,var(--beige) 0%,var(--beige-2) 100%);
+    padding:100px 0 90px;
+    text-align:center;
+  }
+  .hero h1{
+    font-size:36px;
+    line-height:1.5;
+    color:var(--green-dark);
+    margin-bottom:24px;
+    letter-spacing:.02em;
+  }
+  .hero h1 .accent{color:var(--green);border-bottom:3px solid var(--green);padding-bottom:2px}
+  .hero p.lead{font-size:17px;color:var(--muted);margin-bottom:40px}
+  .btn{
+    display:inline-block;
+    background:var(--green);
+    color:var(--white);
+    padding:18px 48px;
+    border-radius:999px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:16px;
+    box-shadow:var(--shadow);
+    transition:transform .2s,background .2s;
+  }
+  .btn:hover{background:var(--green-dark);transform:translateY(-2px)}
+  .btn small{display:block;font-size:11px;font-weight:400;opacity:.9;margin-top:4px}
+
+  /* 悩み */
+  .troubles{background:var(--white)}
+  .trouble-list{max-width:640px;margin:0 auto;display:grid;gap:16px}
+  .trouble-item{
+    background:var(--beige);
+    padding:20px 28px;
+    border-radius:12px;
+    display:flex;
+    align-items:flex-start;
+    gap:16px;
+  }
+  .trouble-item::before{content:"🍃";font-size:22px;line-height:1.5}
+
+  /* サービス */
+  .service{background:var(--beige-2)}
+  .service-intro{text-align:center;max-width:680px;margin:0 auto 48px;font-size:17px}
+  .service-box{
+    background:var(--white);
+    padding:40px;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+  }
+  .service-box h3{color:var(--green-dark);font-size:20px;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dotted var(--green)}
+  .service-box ul{list-style:none;padding:0}
+  .service-box li{padding:10px 0;padding-left:28px;position:relative}
+  .service-box li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+
+  /* 料金 */
+  .pricing{background:var(--white)}
+  .price-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:720px;margin:0 auto}
+  .price-card{
+    background:var(--beige);
+    padding:36px 28px;
+    border-radius:20px;
+    text-align:center;
+    border:2px solid transparent;
+    transition:border-color .2s;
+  }
+  .price-card.featured{border-color:var(--green);background:var(--white);box-shadow:var(--shadow)}
+  .price-card .label{color:var(--green);font-weight:600;margin-bottom:8px;font-size:14px}
+  .price-card .price{font-size:32px;font-weight:700;color:var(--green-dark);margin:12px 0}
+  .price-card .price small{font-size:14px;color:var(--muted);font-weight:400}
+  .price-card .note{font-size:13px;color:var(--muted);margin-top:8px}
+
+  /* 流れ */
+  .flow{background:var(--beige)}
+  .flow-steps{max-width:680px;margin:0 auto;display:grid;gap:20px}
+  .flow-step{
+    background:var(--white);
+    padding:24px 28px;
+    border-radius:16px;
+    display:flex;
+    align-items:flex-start;
+    gap:20px;
+  }
+  .flow-step .num{
+    background:var(--green);
+    color:var(--white);
+    width:36px;height:36px;
+    border-radius:50%;
+    display:grid;place-items:center;
+    font-weight:700;
+    flex-shrink:0;
+  }
+  .flow-step h4{color:var(--green-dark);margin-bottom:4px;font-size:16px}
+  .flow-step p{color:var(--muted);font-size:14px;line-height:1.7}
+
+  /* FAQ */
+  .faq{background:var(--white)}
+  .faq-list{max-width:720px;margin:0 auto}
+  details{
+    background:var(--beige);
+    border-radius:12px;
+    margin-bottom:12px;
+    overflow:hidden;
+  }
+  summary{
+    padding:18px 24px;
+    cursor:pointer;
+    font-weight:600;
+    color:var(--green-dark);
+    position:relative;
+    list-style:none;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"Q.";color:var(--green);margin-right:10px;font-weight:700}
+  summary::after{content:"＋";position:absolute;right:24px;color:var(--green)}
+  details[open] summary::after{content:"−"}
+  details p{padding:0 24px 20px 24px;color:var(--text);font-size:14px}
+  details p::before{content:"A.";color:var(--green);margin-right:10px;font-weight:700}
+
+  /* 最後のCTA */
+  .final-cta{
+    background:linear-gradient(180deg,var(--green) 0%,var(--green-dark) 100%);
+    color:var(--white);
+    text-align:center;
+    padding:90px 0;
+  }
+  .final-cta h2{color:var(--white)}
+  .final-cta h2 small{color:rgba(255,255,255,.8)}
+  .final-cta p{margin-bottom:36px;font-size:16px;opacity:.95}
+  .final-cta .btn{background:var(--white);color:var(--green-dark)}
+  .final-cta .btn:hover{background:var(--beige)}
+
+  footer{
+    background:var(--green-dark);
+    color:rgba(255,255,255,.7);
+    text-align:center;
+    padding:24px;
+    font-size:12px;
+  }
+
+  @media (max-width: 640px) {
+    .hero{padding:70px 0 60px}
+    .hero h1{font-size:26px}
+    .section{padding:60px 0}
+    h2{font-size:22px}
+    .service-box{padding:28px 20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ファーストビュー -->
+<section class="hero">
+  <div class="container">
+    <h1>書いたブログ、<br><span class="accent">"客観視点"</span>で見直してみませんか。</h1>
+    <p class="lead">ブログ初心者の個人事業主さんのための、やさしい添削アドバイス。</p>
+    <a href="#apply" class="btn">まずは気軽に相談する<small>▶︎ 7営業日以内に添削をお届けします</small></a>
+  </div>
+</section>
+
+<!-- 悩み -->
+<section class="section troubles">
+  <div class="container">
+    <h2><small>TROUBLES</small>こんなお悩み、ありませんか？</h2>
+    <div class="trouble-list">
+      <div class="trouble-item">書いてはいるけど、なかなか読まれている気がしない</div>
+      <div class="trouble-item">自己流なので、このままでいいのか自信がない</div>
+      <div class="trouble-item">SEOって結局なにをすればいいのか、よくわからない</div>
+      <div class="trouble-item">身近に相談できる人がいなくて、孤独に続けている</div>
+    </div>
+  </div>
+</section>
+
+<!-- サービス -->
+<section class="section service">
+  <div class="container">
+    <h2><small>SERVICE</small>ブログ添削アドバイス</h2>
+    <p class="service-intro">
+      あなたのブログを、第三者の目線で丁寧に読み解きます。<br>
+      SEOと「読みやすさ」、両方の視点から、次の一歩が見えるフィードバックをお届けします。
+    </p>
+    <div class="service-box">
+      <h3>🍃 含まれるもの</h3>
+      <ul>
+        <li>ブログ全体または特定記事の客観的な添削</li>
+        <li>SEO視点でのフィードバック（キーワード・構成・タイトルなど）</li>
+        <li>読みやすさ視点でのフィードバック（導線・文体・見出し）</li>
+        <li>添削後のQA対応（3回まで）</li>
+        <li>7営業日以内の納品</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 料金 -->
+<section class="section pricing">
+  <div class="container">
+    <h2><small>PRICE</small>料金</h2>
+    <div class="price-cards">
+      <div class="price-card featured">
+        <div class="label">はじめての方</div>
+        <div class="price">¥3,300<small>（税込）</small></div>
+        <div class="note">初回限定価格</div>
+      </div>
+      <div class="price-card">
+        <div class="label">2回目以降</div>
+        <div class="price">¥5,500<small>（税込）</small></div>
+        <div class="note">継続添削</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 流れ -->
+<section class="section flow">
+  <div class="container">
+    <h2><small>FLOW</small>お申し込みからの流れ</h2>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="num">1</div>
+        <div>
+          <h4>申し込みフォーム（約3分）</h4>
+          <p>専用フォームから、添削してほしいブログのURLと気になる点を送信。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="num">2</div>
+        <div>
+          <h4>対応可否のご連絡</h4>
+          <p>内容を確認して、お受けできるかを丁寧にご返信します。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="num">3</div>
+        <div>
+          <h4>添削・フィードバック</h4>
+          <p>7営業日以内に、添削結果とアドバイスをお届けします。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="num">4</div>
+        <div>
+          <h4>QA対応（3回まで）</h4>
+          <p>フィードバックを読んで気になった点は、遠慮なくご質問ください。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq">
+  <div class="container">
+    <h2><small>FAQ</small>よくあるご質問</h2>
+    <div class="faq-list">
+      <details>
+        <summary>ブログを始めたばかりでも大丈夫ですか？</summary>
+        <p>もちろんです。むしろ始めたばかりの方にこそ、早い段階でフィードバックを受けることをおすすめしています。</p>
+      </details>
+      <details>
+        <summary>記事は何文字くらいのものが対象ですか？</summary>
+        <p>2,000〜3,000字を想定しています。それ以上のボリュームのものもご相談ください。</p>
+      </details>
+      <details>
+        <summary>ブログ全体を見てもらうことはできますか？</summary>
+        <p>はい、ブログ全体の診断か、特定の記事1本かをお選びいただけます。</p>
+      </details>
+      <details>
+        <summary>QAは何回まで対応してもらえますか？</summary>
+        <p>添削後のやりとりで、3回までご質問にお答えしています。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 最後のCTA -->
+<section class="final-cta" id="apply">
+  <div class="container">
+    <h2><small>APPLY</small>一緒に、次の一歩を見つけましょう</h2>
+    <p>孤独な執筆から、フィードバックのある執筆へ。<br>まずは気軽にお申し込みください。</p>
+    <a href="#" class="btn">お申し込みはこちら<small>▶︎ 7営業日以内にお届け</small></a>
+  </div>
+</section>
+
+<footer>
+  © ブログ添削アドバイス
+</footer>
+
+</body>
+</html>
